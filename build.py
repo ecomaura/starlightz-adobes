@@ -47,9 +47,9 @@ SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 WA_SVG = f'<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{WA_PATH}"/></svg>'
 
 PHOTO_CYCLES = {
-    "Residential Apartments": [1571460, 1642125, 1457842,  apartment_id if False else 1571460],
+    "Residential Apartments": [1571460, 1642125, 1457842, 1571460],
     "Villas &amp; Row Houses": [1396122, 323780, 259588],
-    "Commercial Spaces": [ office_id if False else 1170412, 1496373, 1181406],
+    "Commercial Spaces": [1170412, 1496373, 1181406],
     "Investment Opportunities": [323780, 1642125, 1396122],
     "About us image": [3184291],
     "Team member photo": [1181690, 3760263, 3771118, 3771089],
