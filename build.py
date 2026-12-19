@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the static site. Bump VERSION to bust caches on CSS/JS/logo links."""
 import pathlib, shutil
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PHONE_TEL = "+919960007326"; PHONE_TXT = "+91 99600 07326"; WA = "919960007326"
 WA_DEFAULT = "Hello Starlightz Adobes, I'd like to know more about your new projects."
 from urllib.parse import quote
@@ -46,9 +46,29 @@ def ic(n, cls=""):
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k,v in ICONS.items()) + '</defs></svg>'
 WA_SVG = f'<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{WA_PATH}"/></svg>'
 
+PHOTO_CYCLES = {
+    "Residential Apartments": [1571460, 1642125, 1457842,  apartment_id if False else 1571460],
+    "Villas &amp; Row Houses": [1396122, 323780, 259588],
+    "Commercial Spaces": [ office_id if False else 1170412, 1496373, 1181406],
+    "Investment Opportunities": [323780, 1642125, 1396122],
+    "About us image": [3184291],
+    "Team member photo": [1181690, 3760263, 3771118, 3771089],
+}
+_PHOTO_COUNTS = {}
+def photo_url(label):
+    if label == "Map placeholder":
+        return f"assets/img/placeholder.svg?v={VERSION}"
+    ids = PHOTO_CYCLES.get(label, [323780])
+    index = _PHOTO_COUNTS.get(label, 0)
+    _PHOTO_COUNTS[label] = index + 1
+    photo_id = ids[index % len(ids)]
+    return f"https://images.pexels.com/photos/{photo_id}/pexels-photo-{photo_id}.jpeg?auto=compress&cs=tinysrgb&w=1600"
+
 def ph(label, ratio="4/3", badge=""):
     b = f'<span class="badge">{badge}</span>' if badge else ""
-    return f'<figure class="ph" style="--r:{ratio}">{b}<img src="assets/img/placeholder.svg?v={VERSION}" alt="{label} (placeholder image)" width="800" height="600" loading="lazy" decoding="async"><figcaption>{label}</figcaption></figure>'
+    src = photo_url(label)
+    suffix = " (illustrative stock photo)" if label != "Map placeholder" else " (map placeholder)"
+    return f'<figure class="ph" style="--r:{ratio}">{b}<img src="{src}" alt="{label}{suffix}" width="800" height="600" loading="lazy" decoding="async"><figcaption>{label}</figcaption></figure>'
 
 NAV = [("index.html","Home"),("about.html","About Us"),("projects.html","Projects"),("why-us.html","Why Us"),("loan-support.html","Loan Support"),("contact.html","Contact Us")]
 
@@ -150,7 +170,7 @@ def emi_block():
 <div class="sum"><div><span>Total interest</span><b id="int-v"></b></div><div><span>Total payable</span><b id="tot-v"></b></div></div></div></div></div>'''
 
 # ---------- HOME ----------
-hero = f'''<section class="hero"><div class="hero-bg" role="img" aria-label="Hero background placeholder"></div><div class="container"><div class="hero-inner hero-anim">
+hero = f'''<section class="hero"><div class="hero-bg" role="img" aria-label="Modern residential architecture"></div><div class="container"><div class="hero-inner hero-anim">
 <span class="kicker">Your trusted channel partner</span>
 <h1>Book Your <em>Dream Home</em><small>at the Lowest Possible Price</small></h1>
 <p class="lead">Get the best deals on new residential &amp; commercial projects from top builders, with complete support from selection to possession.</p>
