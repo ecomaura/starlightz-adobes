@@ -70,7 +70,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Hero */
 .hero{position:relative;color:#fff;overflow:hidden;background:var(--navy-900)}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,19,48,.92) 0%,rgba(6,19,48,.7) 45%,rgba(6,19,48,.35) 100%),url("../img/hero-bg.svg?v=1.0.0") center/cover no-repeat;transform:scale(1.06);animation:kb 22s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,19,48,.92) 0%,rgba(6,19,48,.7) 45%,rgba(6,19,48,.35) 100%),url("https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=2000") center/cover no-repeat;transform:scale(1.06);animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.14) translate(-1.5%,-1%)}}
 .hero-inner{position:relative;padding:clamp(3rem,9vw,6.5rem) 0 clamp(7rem,14vw,9rem);max-width:720px}
 .hero-sm .hero-inner{padding:clamp(2.5rem,7vw,4.5rem) 0 clamp(2.5rem,7vw,4.5rem)}
